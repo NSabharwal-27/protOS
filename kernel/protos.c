@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include "uart/uart.h"
-#include "arm64/mmu/mmu.h"
+#include "arm64/mmu/include/mmu.h"
 
 void kmain(void) {
 	uart_init();

@@ -1,4 +1,4 @@
-#include "mmu.h"
+#include "include/mmu.h"
 #include <stdint.h>
 
 /*-- 4 level page tables --*/
@@ -9,9 +9,9 @@ static uint64_t l2_page_dev_t[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_uart_[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 
-static inline __attribute__((always_inline))
+//static inline __attribute__((always_inline))
 void clear_tables(void) {
-	for (int i = 0; i < PAGE_ENTRIES; i++) {
+	for (int i = 0; i < PAGE_ENTRIES - 1; i++) {
 		l0_page_table[i] = 0;
 		l1_page_table[i] = 0;
 		l2_page_table[i] = 0;
@@ -23,6 +23,7 @@ void clear_tables(void) {
 
 void mmu_init(void) {
 	clear_tables();
+	mmu_settings();
 
 	/*
 			       --l0_page_table setup-- 
@@ -46,7 +47,6 @@ void mmu_init(void) {
 	*/
 	l2_page_table[0] = ( (uint64_t)l3_page_table | PTE_TABLE | PTE_VALID );
 	l2_page_dev_t[72] = ( (uint64_t)l3_page_uart_ | PTE_TABLE | PTE_VALID );
-
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = i * MAP_SIZE;
