@@ -78,6 +78,15 @@
 #define PTE_TABLE       (1 << 1)
 #define PTE_BLOCK       (0 << 1)
 
+#define BLOCK_NORMAL    ()
+#define BLOCK_DEVICE    ()
+
+
+/* aux defs */
+#define 2MB             (0x200000UL)
+#define RAM_OFFSET      (0x40000000UL)
+
+
 void mmu_init(void);
 
 #endif /* MMU_H */
