@@ -40,12 +40,12 @@ void mmu_init() {
 	l1_page_table[0] = ( (uint64_t)l2_page_dev_t | PTE_TABLE | PTE_VALID );
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
-		uint64_t phys_addr = i * 2MB;
+		uint64_t phys_addr = i * MAP_SIZE;
 		l2_page_dev_t[i] = phys_addr | PTE_BLOCK;
 	}
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
-		uint64_t phys_addr = RAM_OFFSET + i * 2MB;
+		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
 		l2_page_table[i] = phys_addr | PTE_TABLE;
 	}
 
