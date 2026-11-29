@@ -6,21 +6,22 @@ static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l1_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l2_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l2_page_dev_t[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
+static uint64_t l3_page_uart_[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 
 static inline __attribute__((always_inline))
-void clear_tables() {
+void clear_tables(void) {
 	for (int i = 0; i < PAGE_ENTRIES; i++) {
 		l0_page_table[i] = 0;
 		l1_page_table[i] = 0;
 		l2_page_table[i] = 0;
 		l2_page_dev_t[i] = 0;
+		l3_page_uart_[i] = 0;
 		l3_page_table[i] = 0;
 	}
 }
 
-void mmu_init() {
-
+void mmu_init(void) {
 	clear_tables();
 
 	/*
@@ -39,14 +40,22 @@ void mmu_init() {
 	l1_page_table[1] = ( (uint64_t)l2_page_table | PTE_TABLE | PTE_VALID );
 	l1_page_table[0] = ( (uint64_t)l2_page_dev_t | PTE_TABLE | PTE_VALID );
 
+	/*
+				--l2 page_table setup--
+		rinse, repeat, rinse, repeat, rinse, repeat, rinse, repeat.
+	*/
+	l2_page_table[0] = ( (uint64_t)l3_page_table | PTE_TABLE | PTE_VALID );
+	l2_page_dev_t[72] = ( (uint64_t)l3_page_uart_ | PTE_TABLE | PTE_VALID );
+
+
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = i * MAP_SIZE;
-		l2_page_dev_t[i] = phys_addr | PTE_BLOCK;
+		l3_page_uart_[i] = phys_addr | PTE_BLOCK | PTE_VALID;
 	}
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
-		l2_page_table[i] = phys_addr | PTE_TABLE;
+		l3_page_table[i] = phys_addr | PTE_BLOCK | PTE_VALID;
 	}
 
 	return;

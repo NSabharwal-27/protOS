@@ -90,13 +90,13 @@
 
 /* Page Table Setup */
 #define BLOCK_NORMAL    (PTE_VALID | PTE_BLOCK | BLOCK_AF \
-				BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
+				| BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
 
 #define BLOCK_DEVICE    (PTE_VALID | PTR_BLOCK | BLOCK_AF \
-				BLOCK_(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
+				| BLOCK_(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
 
 /* aux defs */
-#define MAP_SIZE        (0x200000UL)
+#define MAP_SIZE        (0x1000UL)
 #define RAM_OFFSET      (0x40000000UL)
 
 
