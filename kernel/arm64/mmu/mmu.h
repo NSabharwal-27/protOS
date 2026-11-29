@@ -50,8 +50,10 @@
 
 #define SH0             (IN_SHARE << 12)
 
+#define EPD1_DIS        (1UL << 23)
+
 /* TCR Settings assembled to configure the MMU */
-#define TCR_SETTINGS    ( T0SZ | IRGN0 | ORGN0 | SH0 | TG0 | IPA_SZ )
+#define TCR_SETTINGS    ( T0SZ | IRGN0 | ORGN0 | SH0 | TG0 | EPD1_DIS | IPA_SZ_48 )
 
 /* MAIR slots */
 #define MAIR_SLOT_0(x)  (x << (8 * 0))    /* MAIR_D_nGnRnE */
@@ -63,16 +65,40 @@
 #define MAIR_SLOT_6(x)  (x << (8 * 6))   /* available */
 #define MAIR_SLOT_7(x)  (x << (8 * 7))   /* available */
 
-
 /* Memory Types for MAIR */
 #define MAIR_D_nGnRnE   (0x00UL) /* slot 0 */
 #define MAIR_D_NORMAL   (0xFFUL) /* slot 1 */
 
-/*Setting up MAIR*/
+/* Setting up MAIR */
 #define MAIR_SET        (MAIR_SLOT_0(MAIR_D_nGnRnE) | MAIR_SLOT_1(MAIR_D_NORMAL))
 
+/* Page Table Flags */
 #define PAGE_ENTRIES    (512)   /* 512 entries each of uint64_t  = 4096 bytes */
 #define PAGE_SIZE       (4096)  /* Hardware alignment requirement */
+
+#define BLOCK_PXN       (1UL << 53)
+#define BLOCK_UXN       (1UL << 54)
+
+#define PTE_VALID       (1ULL << 0)
+#define PTE_TABLE       (1ULL << 1)
+#define PTE_BLOCK       (0ULL << 1)
+
+#define BLOCK_AF        (1ULL << 10)
+#define BLOCK_SH(x)     (x << 8)
+#define BLOCK_AP        (0ULL << 6)
+#define BLOCK_MAIR(x)   (x << 2)
+
+/* Page Table Setup */
+#define BLOCK_NORMAL    (PTE_VALID | PTE_BLOCK | BLOCK_AF \
+				BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
+
+#define BLOCK_DEVICE    (PTE_VALID | PTR_BLOCK | BLOCK_AF \
+				BLOCK_(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
+
+/* aux defs */
+#define MAP_SIZE        (0x200000UL)
+#define RAM_OFFSET      (0x40000000UL)
+
 
 void mmu_init(void);
 
