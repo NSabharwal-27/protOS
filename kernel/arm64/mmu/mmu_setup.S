@@ -1,6 +1,7 @@
 #include "include/mmu_defs.h"
 
 .global mmu_settings
+.extern mmu_init
 mmu_settings:
 
 	//ensure the mmu is disabled
@@ -15,4 +16,4 @@ mmu_settings:
 
 	movz   x9, #0xFF00
 	msr    mair_el1, x9
-	b mmu_init
+	ret
