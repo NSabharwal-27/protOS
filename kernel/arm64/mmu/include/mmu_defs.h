@@ -22,4 +22,12 @@
 /* Setting up MAIR */
 #define MAIR_SET        (MAIR_SLOT_0(MAIR_D_nGnRnE) | MAIR_SLOT_1(MAIR_D_NORMAL))
 
+/*  System Control */
+#define MMU_DISABLE     (1 << 0)
+#define DC_DISABLE      (1 << 2)
+#define IC_DISABLE      (1 << 12)
+
+/* TCR Setting spec'd in mmu.h */
+#define TCR_SETTINGS    0x500803510
+
 #endif

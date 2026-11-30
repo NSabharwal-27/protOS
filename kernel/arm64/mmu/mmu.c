@@ -1,5 +1,4 @@
 #include "include/mmu.h"
-#include <stdint.h>
 
 /*-- 4 level page tables --*/
 static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
@@ -23,7 +22,7 @@ void clear_tables(void) {
 
 void mmu_init(void) {
 	clear_tables();
-	mmu_settings();
+	mmu_settings(l0_page_table);
 
 	/*
 			       --l0_page_table setup-- 

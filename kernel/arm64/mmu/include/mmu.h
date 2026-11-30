@@ -1,6 +1,7 @@
 #ifndef MMU_H
 #define MMU_H
 
+#include <stdint.h>
 /**
  * This header file will define most of the settings available
  * that we can use to configure the arm64 mmu to our liking.
@@ -83,6 +84,6 @@
 #define RAM_OFFSET      (0x40000000UL)
 
 void mmu_init(void);
-extern void mmu_settings(void);
+extern void mmu_settings(uint64_t *l0_page_table);
 
 #endif /* MMU_H */
