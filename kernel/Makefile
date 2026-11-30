@@ -28,7 +28,7 @@ all:
 	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o uart.o mmu.o mmu_set.o protos.o -o $(TARGET)
 
 clean:
-	rm *.o *.elf
+	rm *.o *.elf *.log
 
 debug:
 	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/boot/boot.S -o boot.o
@@ -51,7 +51,7 @@ gdb:$(TARGET)
 	-machine virt \
 	-cpu cortex-a57 \
 	-nographic \
-	-s -S
+	-s -S \
 	-kernel $(TARGET)
 
 sym:$(TARGET)

@@ -10,15 +10,15 @@ SECTIONS {
 	 */
 	. = ALIGN(4);
 	.text : { 
-		*.(.text.boot)
-		*.(.text)
+		*(.text.boot)
+		*(.text .text.*)
 	}
 
 	. = ALIGN(8);
 	.data : { *(.data) }
 
 	. = ALIGN(8);
-	.rodata : { *(.rodata) }
+	.rodata : { *(.rodata .rodata.*) }
 
 	/* 
 	 * We can do 16-byte or 8-byte alignment,
@@ -28,18 +28,18 @@ SECTIONS {
 	. = ALIGN(8);
 	.bss : {
 		__bss_start = .;
-		*(.bss)
+		*(.bss .bss.*)
+		*(COMMON)
 		. = ALIGN(8);
 		__bss_end = .;
 	}
 
 	/* Align the stack, 16-byte alignment */
 	. = ALIGN(16);
-	_stack_end = .;
 	/* 
 	 * Reserve 16KB for the stack, we know
 	 * it's already aligned.
 	 */
 	. += 0x4000;
-	_stack_top = .;
+	__stack_top = .;
 }

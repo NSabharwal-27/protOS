@@ -9,9 +9,9 @@ static uint64_t l2_page_dev_t[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_uart_[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 
-//static inline __attribute__((always_inline))
+static inline __attribute__((always_inline))
 void clear_tables(void) {
-	for (int i = 0; i < PAGE_ENTRIES - 1; i++) {
+	for (int i = 0; i < PAGE_ENTRIES; i++) {
 		l0_page_table[i] = 0;
 		l1_page_table[i] = 0;
 		l2_page_table[i] = 0;
