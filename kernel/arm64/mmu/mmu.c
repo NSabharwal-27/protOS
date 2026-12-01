@@ -1,6 +1,6 @@
 #include "include/mmu.h"
 
-/*-- 4 level page tables --*/
+/*-- 4-level page tables --*/
 static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l1_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l2_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
@@ -8,6 +8,10 @@ static uint64_t l2_page_dev_t[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_uart_[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 
+/**
+ * Even though we clear the bss section, do this anyways.
+ * Peace of mind right?
+ */
 static inline __attribute__((always_inline))
 void clear_tables(void) {
 	for (int i = 0; i < PAGE_ENTRIES; i++) {
@@ -20,9 +24,10 @@ void clear_tables(void) {
 	}
 }
 
-void mmu_init(void) {
-	clear_tables();
-	mmu_settings(l0_page_table);
+/*
+ * Set the tables, we make use of 4KiB paging
+ */
+static void set_tables() {
 
 	/*
 			       --l0_page_table setup-- 
@@ -56,6 +61,15 @@ void mmu_init(void) {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
 		l3_page_table[i] = phys_addr | PTE_BLOCK | PTE_VALID;
 	}
+}
+
+/*
+ * set everything up and initialize!
+ */
+void mmu_init(void) {
+	clear_tables();
+	mmu_settings(l0_page_table);
+	set_tables();
 
 	return;
 }

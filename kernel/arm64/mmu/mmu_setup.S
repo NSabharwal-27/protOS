@@ -4,6 +4,7 @@
 .extern mmu_init
 
 //x0 -> points to static uint64_t l0_page_table
+//      which is loaded into bss section.
 mmu_settings:
 
 	//ensure the mmu is disabled

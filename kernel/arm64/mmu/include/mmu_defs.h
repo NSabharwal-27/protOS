@@ -24,6 +24,7 @@
 
 /*  System Control */
 #define MMU_DISABLE     (1 << 0)
+
 #define DC_DISABLE      (1 << 2)
 #define IC_DISABLE      (1 << 12)
 
