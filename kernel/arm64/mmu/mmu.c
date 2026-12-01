@@ -64,7 +64,11 @@ static void set_tables() {
 }
 
 /*
+ * Common C entry point, bc some parts
+ * are done in asm and others in C.
+ *
  * set everything up and initialize!
+ * TODO: rename? memory_conductor?
  */
 void mmu_init(void) {
 	clear_tables();
