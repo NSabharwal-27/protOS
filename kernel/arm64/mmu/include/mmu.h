@@ -85,5 +85,6 @@
 
 void mmu_init(void);
 extern void mmu_settings(uint64_t *l0_page_table);
+extern void mmu_enable(void);
 
 #endif /* MMU_H */

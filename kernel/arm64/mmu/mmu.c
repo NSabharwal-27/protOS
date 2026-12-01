@@ -74,6 +74,7 @@ void mmu_init(void) {
 	clear_tables();
 	mmu_settings(l0_page_table);
 	set_tables();
+	mmu_enable();
 
 	return;
 }
