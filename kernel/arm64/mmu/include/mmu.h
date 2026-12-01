@@ -73,11 +73,11 @@
 #define BLOCK_MAIR(x)   (x << 2)
 
 /* Page Table Setup */
-#define BLOCK_NORMAL    (PTE_VALID | PTE_BLOCK | BLOCK_AF \
+#define BLOCK_NORMAL    (PTE_VALID | PTE_TABLE | BLOCK_AF \
 				| BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
 
-#define BLOCK_DEVICE    (PTE_VALID | PTR_BLOCK | BLOCK_AF \
-				| BLOCK_(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
+#define BLOCK_DEVICE    (PTE_VALID | PTE_TABLE | BLOCK_AF \
+				| BLOCK_SH(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
 
 /* aux defs */
 #define MAP_SIZE        (0x1000UL)

@@ -71,6 +71,5 @@ mmu_enable:
 	orr    x9, x9, #IC_CTRL
 	orr    x9, x9, #MMU_CTRL
 	msr    sctlr_el1, x9
-	dsb    sy
 	isb
 	ret

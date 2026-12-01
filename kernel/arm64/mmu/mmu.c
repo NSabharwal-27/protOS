@@ -1,4 +1,5 @@
 #include "include/mmu.h"
+#include "../../uart/uart.h"
 
 /*-- 4-level page tables --*/
 static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
@@ -53,13 +54,13 @@ static void set_tables() {
 	l2_page_dev_t[72] = ( (uint64_t)l3_page_uart_ | PTE_TABLE | PTE_VALID );
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
-		uint64_t phys_addr = i * MAP_SIZE;
-		l3_page_uart_[i] = phys_addr | PTE_BLOCK | PTE_VALID;
+		 uint64_t phys_addr = 0x09000000ULL + i * MAP_SIZE;
+		l3_page_uart_[i] = phys_addr | PTE_TABLE | BLOCK_DEVICE;
 	}
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
-		l3_page_table[i] = phys_addr | PTE_BLOCK | PTE_VALID;
+		l3_page_table[i] = phys_addr | PTE_BLOCK | BLOCK_NORMAL;
 	}
 }
 
@@ -74,6 +75,7 @@ void mmu_init(void) {
 	clear_tables();
 	mmu_settings(l0_page_table);
 	set_tables();
+	kprintf("I'm about to enable the mmu\n");
 	mmu_enable();
 
 	return;
