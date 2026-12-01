@@ -82,6 +82,7 @@
 /* aux defs */
 #define MAP_SIZE        (0x1000UL)
 #define RAM_OFFSET      (0x40000000UL)
+#define UART_OFFSET     (0x09000000UL)
 
 void mmu_init(void);
 extern void mmu_settings(uint64_t *l0_page_table);

@@ -54,7 +54,7 @@ static void set_tables() {
 	l2_page_dev_t[72] = ( (uint64_t)l3_page_uart_ | PTE_TABLE | PTE_VALID );
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
-		 uint64_t phys_addr = 0x09000000ULL + i * MAP_SIZE;
+		 uint64_t phys_addr = UART_OFFSET + i * MAP_SIZE;
 		l3_page_uart_[i] = phys_addr | PTE_TABLE | BLOCK_DEVICE;
 	}
 
@@ -75,7 +75,6 @@ void mmu_init(void) {
 	clear_tables();
 	mmu_settings(l0_page_table);
 	set_tables();
-	kprintf("I'm about to enable the mmu\n");
 	mmu_enable();
 
 	return;
