@@ -22,32 +22,36 @@ LDFLAGS ?= -T$(ARCHDIR)
 all:
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/boot/boot.S -o boot.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu.c -o mmu.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
 	$(CC) $(CCFLAGS) -c protos.c -o protos.o
 	$(CC) $(CCFLAGS) -c ./uart/uart.c -o uart.o
-	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o uart.o mmu.o protos.o -o $(TARGET)
+	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o uart.o mmu.o mmu_set.o protos.o -o $(TARGET)
 
 clean:
-	rm *.o *.elf
+	rm *.o *.elf *.log
 
 debug:
-	$(AS) -g $(ARCHDIR)/boot/boot.S -o boot.o
-	$(CC) $(CCFLAGS) -g -O0 -c protos.c -o protos.o
-	$(CC) $(CCFLAGS) -g -O0 -c ./uart/uart.c -o uart.o
-	$(LD) -nostdlib $(LDFLAGS)/linker.ld boot.o uart.o protos.o -o $(TARGET)
+	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/boot/boot.S -o boot.o
+	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/mmu/mmu.c -o mmu.o
+	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
+	$(CC) $(CCFLAGS) -c -g -O0 ./uart/uart.c -o uart.o
+	$(CC) $(CCFLAGS) -c -g -O0 protos.c -o protos.o
+	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o uart.o mmu.o mmu_set.o protos.o -o $(TARGET)
 
 run:$(TARGET)
 	qemu-system-aarch64 \
 	-machine virt \
 	-cpu cortex-a57 \
 	-nographic \
-	-kernel $(TARGET)
+	-kernel $(TARGET) \
+	-d int -D qemu.log -no-reboot
 
 gdb:$(TARGET)
 	qemu-system-aarch64 \
 	-machine virt \
 	-cpu cortex-a57 \
 	-nographic \
-	-s -S
+	-s -S \
 	-kernel $(TARGET)
 
 sym:$(TARGET)

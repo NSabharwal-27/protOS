@@ -1,6 +1,7 @@
 #ifndef MMU_H
 #define MMU_H
 
+#include <stdint.h>
 /**
  * This header file will define most of the settings available
  * that we can use to configure the arm64 mmu to our liking.
@@ -55,23 +56,6 @@
 /* TCR Settings assembled to configure the MMU */
 #define TCR_SETTINGS    ( T0SZ | IRGN0 | ORGN0 | SH0 | TG0 | EPD1_DIS | IPA_SZ_48 )
 
-/* MAIR slots */
-#define MAIR_SLOT_0(x)  (x << (8 * 0))    /* MAIR_D_nGnRnE */
-#define MAIR_SLOT_1(x)  (x << (8 * 1))    /* MAIR_D_NORMAL */
-#define MAIR_SLOT_2(x)  (x << (8 * 2))   /* available */
-#define MAIR_SLOT_3(x)  (x << (8 * 3))   /* available */
-#define MAIR_SLOT_4(x)  (x << (8 * 4))   /* available */
-#define MAIR_SLOT_5(x)  (x << (8 * 5))   /* available */
-#define MAIR_SLOT_6(x)  (x << (8 * 6))   /* available */
-#define MAIR_SLOT_7(x)  (x << (8 * 7))   /* available */
-
-/* Memory Types for MAIR */
-#define MAIR_D_nGnRnE   (0x00UL) /* slot 0 */
-#define MAIR_D_NORMAL   (0xFFUL) /* slot 1 */
-
-/* Setting up MAIR */
-#define MAIR_SET        (MAIR_SLOT_0(MAIR_D_nGnRnE) | MAIR_SLOT_1(MAIR_D_NORMAL))
-
 /* Page Table Flags */
 #define PAGE_ENTRIES    (512)   /* 512 entries each of uint64_t  = 4096 bytes */
 #define PAGE_SIZE       (4096)  /* Hardware alignment requirement */
@@ -89,17 +73,19 @@
 #define BLOCK_MAIR(x)   (x << 2)
 
 /* Page Table Setup */
-#define BLOCK_NORMAL    (PTE_VALID | PTE_BLOCK | BLOCK_AF \
-				BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
+#define BLOCK_NORMAL    (PTE_VALID | PTE_TABLE | BLOCK_AF \
+				| BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
 
-#define BLOCK_DEVICE    (PTE_VALID | PTR_BLOCK | BLOCK_AF \
-				BLOCK_(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
+#define BLOCK_DEVICE    (PTE_VALID | PTE_TABLE | BLOCK_AF \
+				| BLOCK_SH(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
 
 /* aux defs */
-#define MAP_SIZE        (0x200000UL)
+#define MAP_SIZE        (0x1000UL)
 #define RAM_OFFSET      (0x40000000UL)
-
+#define UART_OFFSET     (0x09000000UL)
 
 void mmu_init(void);
+extern void mmu_settings(uint64_t *l0_page_table);
+extern void mmu_enable(void);
 
 #endif /* MMU_H */

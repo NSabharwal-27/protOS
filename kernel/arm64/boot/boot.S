@@ -9,7 +9,7 @@ _start:
 
 .el1_setup:
 	/* Now, setup the stack. */
-	ldr     x9, =_stack_top
+	ldr     x9, =__stack_top
 	mov     sp, x9
 	ldr     x1, =__bss_start
 	ldr     x2, =__bss_end

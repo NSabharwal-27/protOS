@@ -1,27 +1,34 @@
-#include "mmu.h"
-#include <stdint.h>
+#include "include/mmu.h"
+#include "../../uart/uart.h"
 
-/*-- 4 level page tables --*/
+/*-- 4-level page tables --*/
 static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l1_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l2_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l2_page_dev_t[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
+static uint64_t l3_page_uart_[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 static uint64_t l3_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
 
+/**
+ * Even though we clear the bss section, do this anyways.
+ * Peace of mind right?
+ */
 static inline __attribute__((always_inline))
-void clear_tables() {
+void clear_tables(void) {
 	for (int i = 0; i < PAGE_ENTRIES; i++) {
 		l0_page_table[i] = 0;
 		l1_page_table[i] = 0;
 		l2_page_table[i] = 0;
 		l2_page_dev_t[i] = 0;
+		l3_page_uart_[i] = 0;
 		l3_page_table[i] = 0;
 	}
 }
 
-void mmu_init() {
-
-	clear_tables();
+/*
+ * Set the tables, we make use of 4KiB paging
+ */
+static void set_tables() {
 
 	/*
 			       --l0_page_table setup-- 
@@ -39,15 +46,36 @@ void mmu_init() {
 	l1_page_table[1] = ( (uint64_t)l2_page_table | PTE_TABLE | PTE_VALID );
 	l1_page_table[0] = ( (uint64_t)l2_page_dev_t | PTE_TABLE | PTE_VALID );
 
+	/*
+				--l2 page_table setup--
+		rinse, repeat, rinse, repeat, rinse, repeat, rinse, repeat.
+	*/
+	l2_page_table[0] = ( (uint64_t)l3_page_table | PTE_TABLE | PTE_VALID );
+	l2_page_dev_t[72] = ( (uint64_t)l3_page_uart_ | PTE_TABLE | PTE_VALID );
+
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
-		uint64_t phys_addr = i * MAP_SIZE;
-		l2_page_dev_t[i] = phys_addr | PTE_BLOCK;
+		 uint64_t phys_addr = UART_OFFSET + i * MAP_SIZE;
+		l3_page_uart_[i] = phys_addr | PTE_TABLE | BLOCK_DEVICE;
 	}
 
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
-		l2_page_table[i] = phys_addr | PTE_TABLE;
+		l3_page_table[i] = phys_addr | PTE_BLOCK | BLOCK_NORMAL;
 	}
+}
+
+/*
+ * Common C entry point, bc some parts
+ * are done in asm and others in C.
+ *
+ * set everything up and initialize!
+ * TODO: rename? memory_conductor?
+ */
+void mmu_init(void) {
+	clear_tables();
+	mmu_settings(l0_page_table);
+	set_tables();
+	mmu_enable();
 
 	return;
 }
