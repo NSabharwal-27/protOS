@@ -3,8 +3,8 @@
 #include "arm64/mmu/include/mmu.h"
 
 void kmain(void) {
-	uart_init();
 	mmu_init();
+	uart_init();
 
 	kprintf("Hello World!\n");
 

@@ -21,11 +21,10 @@ SECTIONS {
 	.rodata : { *(.rodata .rodata.*) }
 
 	/* 
-	 * We can do 16-byte or 8-byte alignment,
-	 * it depends on the way that we clear the bss section
-	 * in the assembly boot code. We will opt for 8.
+	 * We align BSS to the largest thing placed
+	 * in the section. In our case, the page tables.
 	 */
-	. = ALIGN(8);
+	. = ALIGN(4096);
 	.bss : {
 		__bss_start = .;
 		*(.bss .bss.*)
