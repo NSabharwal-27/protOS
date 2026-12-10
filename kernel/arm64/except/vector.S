@@ -4,7 +4,7 @@
 	b \label
 .endm
 
-.section .text.vector "ax"
+.section .text.vector, "ax"
 .global vector_table
 .balign 2048
 vector_table:
@@ -43,3 +43,52 @@ vector_table:
 	vector_entry lower_el_a32_irq
 	vector_entry lower_el_a32_fiq
 	vector_entry lower_el_a32_serr
+
+//place holders for now
+curr_el_sp0_sync:
+	b .
+
+curr_el_sp0_irq:
+	b .
+
+curr_el_sp0_fiq:
+	b .
+
+curr_el_sp0_serr:
+	b .
+
+curr_el_spx_sync:
+	b .
+
+curr_el_spx_irq:
+	b .
+
+curr_el_spx_fiq:
+	b .
+
+curr_el_spx_serr:
+	b .
+
+lower_el_a64_sync:
+	b .
+
+lower_el_a64_irq:
+	b .
+
+lower_el_a64_fiq:
+	b .
+
+lower_el_a64_serr:
+	b .
+
+lower_el_a32_sync:
+	b .
+
+lower_el_a32_irq:
+	b .
+
+lower_el_a32_fiq:
+	b .
+
+lower_el_a32_serr:
+	b .

@@ -2,7 +2,7 @@
 .global _start
 _start:
 	/* First, mask exceptions */
-	msr daifset, #0xf
+	msr     daifset, #0xf
 
 	/* Sort out the Exception Level. */
 	mrs     x0, CurrentEL
@@ -18,7 +18,8 @@ _start:
 	ldr     x2, =__bss_end
 
 	/* Setup the exceptions table. */
-	msr     vbar_el1, =vector_table
+	ldr     x10, =vector_table
+	msr     vbar_el1, x10
 
 	b       .bss_clear
 
