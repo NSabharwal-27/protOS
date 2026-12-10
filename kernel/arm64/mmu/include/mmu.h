@@ -60,9 +60,6 @@
 #define PAGE_ENTRIES    (512)   /* 512 entries each of uint64_t  = 4096 bytes */
 #define PAGE_SIZE       (4096)  /* Hardware alignment requirement */
 
-#define BLOCK_PXN       (1UL << 53)
-#define BLOCK_UXN       (1UL << 54)
-
 #define PTE_VALID       (1ULL << 0)
 #define PTE_TABLE       (1ULL << 1)
 #define PTE_BLOCK       (0ULL << 1)
@@ -72,12 +69,31 @@
 #define BLOCK_AP        (0ULL << 6)
 #define BLOCK_MAIR(x)   (x << 2)
 
+/* UXN/PXN */
+#define UXN_EN          (1ULL << 54)
+#define UXN_DIS         (0ULL << 54)
+#define PXN_EN          (1ULL << 53)
+#define PXN_DIS         (0ULL << 53)
+
+/*
+ * AP format: AP_EL0_EL1
+ * NA: No Access
+ * RW: Read/Write
+ * RO: Read-Only
+ */
+#define AP_NA_RW        (0ULL << 6)
+#define AP_RW_RW        (1ULL << 6)
+#define AP_NA_RO        (2ULL << 6)
+#define AP_RO_RO        (3ULL << 6)
+
+
 /* Page Table Setup */
-#define BLOCK_NORMAL    (PTE_VALID | PTE_TABLE | BLOCK_AF \
+#define BLOCK_NORMAL    ( PTE_VALID | PTE_TABLE | BLOCK_AF \
 				| BLOCK_SH(IN_SHARE) | BLOCK_AP | BLOCK_MAIR(1));
 
-#define BLOCK_DEVICE    (PTE_VALID | PTE_TABLE | BLOCK_AF \
-				| BLOCK_SH(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0));
+#define BLOCK_DEVICE    ( UXN_EN | PXN_EN | PTE_VALID | PTE_TABLE | BLOCK_AF \
+				| BLOCK_SH(NO_SHARE) | BLOCK_AP | BLOCK_MAIR(0) \
+					| AP_NA_RW );
 
 /* aux defs */
 #define MAP_SIZE        (0x1000UL)
