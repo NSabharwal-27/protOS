@@ -1,7 +1,10 @@
 .section .text.boot
 .global _start
 _start:
-	/* Sort out the Exception Level first. */
+	/* First, mask exceptions */
+	msr daifset, #0xf
+
+	/* Sort out the Exception Level. */
 	mrs     x0, CurrentEL
 	lsr     x0, x0, #2
 	cmp     x0, #1
@@ -13,6 +16,10 @@ _start:
 	mov     sp, x9
 	ldr     x1, =__bss_start
 	ldr     x2, =__bss_end
+
+	/* Setup the exceptions table. */
+	msr     vbar_el1, =vector_table
+
 	b       .bss_clear
 
 /* 
