@@ -13,7 +13,7 @@
  * saving all gp regs prior to handling
  * the exception.
  */
-.macro store_gp_regs
+.macro store_regs
 	stp     x0, x1,   [sp, #16 * 0]
 	stp     x2, x3,   [sp, #16 * 1]
 	stp     x4, x5,   [sp, #16 * 2]
@@ -29,9 +29,15 @@
 	stp     x24, x25, [sp, #16 * 12]
 	stp     x26, x27, [sp, #16 * 13]
 	stp     x28, x29, [sp, #16 * 14]
+	// select 3 gp regs to clobber
+	mrs     x20, sp_el0
+	mrs     x21, elr_el1
+	mrs     x21, spsr_el1
+	stp     x30, x20, [sp, #16 * 15]
+	stp     x21, x22, [sp, #16 * 16]
 .endm
 
-.macro restore_gp_regs
+.macro restore_regs
 	ldp    x0, x1,    [sp, #16 * 0]
 	ldp    x2, x3,    [sp, #16 * 1]
 	ldp    x4, x5,    [sp, #16 * 2]
@@ -48,6 +54,7 @@
 	ldp    x26, x27,  [sp, #16 * 13]
 	ldp    x28, x29,  [sp, #16 * 14]
 .endm
+
 
 /*
  * 2KB aligned vector table.
@@ -96,7 +103,9 @@ vector_table:
 
 //place holders for now
 curr_el_sp0_sync:
-	b .
+	store_regs
+	mov      x0, sp
+	b        sync_handler 
 
 curr_el_sp0_irq:
 	b .

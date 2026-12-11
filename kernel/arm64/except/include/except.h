@@ -1,0 +1,18 @@
+#ifndef EXCEPT_H
+#define EXCEPT_H
+
+#include <stdint.h>
+
+/*
+ * This struct lets the handler look at
+ * the frame. elr, spsr, esr, can be passed
+ * in to the handler directly
+ */
+struct trap_frame {
+	uint64_t regs [31];
+	uint64_t sp;
+	uint64_t pc;
+	uint64_t pstate;
+};
+
+#endif /* EXCEPT_H */
