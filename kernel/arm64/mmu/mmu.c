@@ -56,7 +56,7 @@ static void set_tables() {
 		 uint64_t phys_addr = UART_OFFSET + i * MAP_SIZE;
 		l3_page_uart_[i] = phys_addr | PTE_TABLE | BLOCK_DEVICE;
 	}
-
+	// TODO: Adjust uxn/pxn/ap per section of the kernel.
 	for(uint64_t i = 0; i < PAGE_ENTRIES; i++) {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
 		l3_page_table[i] = phys_addr | PTE_TABLE | BLOCK_NORMAL;
