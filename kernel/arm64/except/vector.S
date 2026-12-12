@@ -1,3 +1,11 @@
+#include "include/except.h"
+/*
+ * This needs to be aligned on
+ * a 16-byte boundary, luckily we
+ * have 272 bytes which is 16-byte
+ * aligned
+ */
+#define TRAP_FRAME_SIZE   34 * 8
 
 /*
  * Every vector has the same interface
@@ -11,9 +19,12 @@
 /*
  * ARMv8 interrupt handling requires
  * saving all gp regs prior to handling
- * the exception.
+ * the exception. We also want some
+ * additional registers for doing some
+ * exception handling.
  */
 .macro store_regs
+	sub     sp, sp,    #TRAP_FRAME_SIZE
 	stp     x0, x1,   [sp, #16 * 0]
 	stp     x2, x3,   [sp, #16 * 1]
 	stp     x4, x5,   [sp, #16 * 2]
@@ -104,8 +115,8 @@ vector_table:
 //place holders for now
 curr_el_sp0_sync:
 	store_regs
-	mov      x0, sp
-	b        sync_handler 
+	b        sync_handler
+	restore_regs 
 
 curr_el_sp0_irq:
 	b .
