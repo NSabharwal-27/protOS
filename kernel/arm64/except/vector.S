@@ -1,11 +1,4 @@
 #include "include/except.h"
-/*
- * This needs to be aligned on
- * a 16-byte boundary, luckily we
- * have 272 bytes which is 16-byte
- * aligned
- */
-#define TRAP_FRAME_SIZE   34 * 8
 
 /*
  * Every vector has the same interface
@@ -115,7 +108,7 @@ vector_table:
 //place holders for now
 curr_el_sp0_sync:
 	store_regs
-	b        sync_handler
+	bl        sync_handler
 	restore_regs 
 
 curr_el_sp0_irq:

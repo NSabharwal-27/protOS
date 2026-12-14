@@ -11,7 +11,7 @@ RE = $(CROSS_SRC)/$(CROSS)-readelf
 
 ARCHDIR ?= ./arm64
 
-TARGET := protos.elf
+TARGET := protos
 
 CCFLAGS ?= -ffreestanding -nostdlib
 LDFLAGS ?= -T$(ARCHDIR)
@@ -24,20 +24,21 @@ all:
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu.c -o mmu.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/vector.S -o vector.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/handler.c -o handler.o
 	$(CC) $(CCFLAGS) -c protos.c -o protos.o
 	$(CC) $(CCFLAGS) -c ./uart/uart.c -o uart.o
-	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o mmu.o mmu_set.o uart.o protos.o -o $(TARGET)
+	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o handler.o mmu.o mmu_set.o uart.o protos.o -o $(TARGET)
 
 clean:
-	rm *.o *.elf *.log
+	rm -f *.o *.elf *.log protos
 
 debug:
-	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/boot/boot.S -o boot.o
-	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/mmu/mmu.c -o mmu.o
-	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
-	$(CC) $(CCFLAGS) -c -g -O0 $(ARCHDIR)/except/vector.S -o vector.o
-	$(CC) $(CCFLAGS) -c -g -O0 ./uart/uart.c -o uart.o
-	$(CC) $(CCFLAGS) -c -g -O0 protos.c -o protos.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/boot/boot.S -o boot.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu.c -o mmu.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
+	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/vector.S -o vector.o
+	$(CC) $(CCFLAGS) -c ./uart/uart.c -o uart.o
+	$(CC) $(CCFLAGS) -c ./protos.c -o protos.o
 	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o mmu.o mmu_set.o uart.o protos.o -o $(TARGET)
 
 run:$(TARGET)

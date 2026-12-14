@@ -1,7 +1,11 @@
 #ifndef EXCEPT_H
 #define EXCEPT_H
 
-#ifndef __ASEMBLER__
+
+#define TRAP_FRAME_SIZE   34 * 8
+
+
+#ifndef __ASSEMBLER__
 #include <stdint.h>
 /*
  * This struct lets the handler look at
@@ -14,12 +18,13 @@ struct trap_frame {
 	uint64_t pc;
 	uint64_t pstate;
 };
-#endif /*__ASSEMBLER__*/
 
 /*
  * Handlers in handler.c
  * called by vector.S
  */
 void sync_handler(void);
+#endif /*__ASSEMBLER__*/
+
 
 #endif /* EXCEPT_H */
