@@ -1,7 +1,10 @@
 #ifndef EXCEPT_H
 #define EXCEPT_H
 
-
+/*
+ * The multiplicand needs to be a multiple of 2,
+ * This ensures 16-byte alignment with stack.
+ */
 #define TRAP_FRAME_SIZE   34 * 8
 
 

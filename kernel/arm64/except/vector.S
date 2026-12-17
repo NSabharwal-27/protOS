@@ -108,7 +108,8 @@ vector_table:
 //place holders for now
 curr_el_sp0_sync:
 	store_regs
-	bl        sync_handler
+	mov    x0, sp
+	bl     sync_handler
 	restore_regs 
 
 curr_el_sp0_irq:
