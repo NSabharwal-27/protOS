@@ -4,8 +4,8 @@
 #include <stdint.h>
 
 /*
- * ARM Manual Reference: 
- *https://support.arm.com/documentation/100964/1103-00/Peripheral-and-Interface-Components/Peripheral-components/PL011-Uart-component
+ * ARM Manual Reference:
+ * https://support.arm.com/documentation/100964/1103-00/Peripheral-and-Interface-Components/Peripheral-components/PL011-Uart-component
  * The table looks something like this:
  *  | NAME     | OFFSET | ACCESS |  DESCRIPTION           |
  *  | UARTDR   | 0x00   | R/W    |  Data reg              |
