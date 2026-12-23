@@ -26,8 +26,9 @@ all:
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/vector.S -o vector.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/handler.c -o handler.o
 	$(CC) $(CCFLAGS) -c protos.c -o protos.o
-	$(CC) $(CCFLAGS) -c ./uart/uart.c -o uart.o
-	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o handler.o mmu.o mmu_set.o uart.o protos.o -o $(TARGET)
+	$(CC) $(CCFLAGS) -c ./dev/uart/uart.c -o uart.o
+	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o handler.o mmu.o \
+		mmu_set.o uart.o protos.o -o $(TARGET)
 
 clean:
 	rm -f *.o *.elf *.log protos
@@ -37,9 +38,10 @@ debug:
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu.c -o mmu.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/mmu/mmu_setup.S -o mmu_set.o
 	$(CC) $(CCFLAGS) -c $(ARCHDIR)/except/vector.S -o vector.o
-	$(CC) $(CCFLAGS) -c ./uart/uart.c -o uart.o
+	$(CC) $(CCFLAGS) -c ./dev/uart/uart.c -o uart.o
 	$(CC) $(CCFLAGS) -c ./protos.c -o protos.o
-	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o mmu.o mmu_set.o uart.o protos.o -o $(TARGET)
+	$(LD) -nostdlib $(LDFLAGS)/boot/linker.ld boot.o vector.o mmu.o \
+		mmu_set.o uart.o protos.o -o $(TARGET)
 
 run:$(TARGET)
 	qemu-system-aarch64 \
