@@ -1,4 +1,4 @@
-#include "uart.h"
+#include <dev/uart.h>
 
 /*
  * Initialize the hardware for PL011 registers
