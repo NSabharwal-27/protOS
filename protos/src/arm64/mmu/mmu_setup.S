@@ -1,4 +1,4 @@
-#include "include/mmu_defs.h"
+#include <arm64/mmu_defs.h>
 
 .global mmu_settings
 .extern mmu_init
