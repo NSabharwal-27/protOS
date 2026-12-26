@@ -9,16 +9,26 @@ SECTIONS {
 	 * Which really threw me for a loop but wtv.
 	 */
 	. = ALIGN(4);
-	.text : { 
+	.text : {
+		__text_start = .;
 		*(.text.boot)
 		*(.text .text.*)
+		__text_end = .;
 	}
 
-	. = ALIGN(8);
-	.data : { *(.data) }
+	. = ALIGN(4096);
+	.data : {
+		__data_start = .;
+		*(.data)
+		__data_end = .;
+	}
 
-	. = ALIGN(8);
-	.rodata : { *(.rodata .rodata.*) }
+	. = ALIGN(4096);
+	.rodata : {
+		__rodata_start = .;
+		*(.rodata .rodata.*)
+		__rodata_end = .;
+	}
 
 	/* 
 	 * We align BSS to the largest thing placed
@@ -35,10 +45,14 @@ SECTIONS {
 
 	/* Align the stack, 16-byte alignment */
 	. = ALIGN(16);
+
 	/* 
-	 * Reserve 16KB for the stack, we know
-	 * it's already aligned.
+	 * Reserve 16KB for the stack, we already
+	 * aligned it.
 	 */
+	__stack_end = .;
 	. += 0x4000;
 	__stack_top = .;
+
+	/* TODO: add heap, and start/end symbols. */
 }
