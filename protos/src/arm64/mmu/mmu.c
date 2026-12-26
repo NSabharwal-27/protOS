@@ -1,6 +1,7 @@
 #include <arm64/mmu.h>
 
-#define IN_VA_RANGE(x, y)                   ((phys_addr >= x) & (phys_addr <= y))
+#define IN_VA_RANGE(x, y)                   ((phys_addr >= (uint64_t) &x) && \
+							(phys_addr < (uint64_t) &y))
 
 /*-- linker symbols for section perm mappings -- */
 extern char __text_start[];
@@ -43,8 +44,6 @@ void clear_tables(void) {
  */
 static void set_tables() {
 
-	uintptr_t text_start = (uintptr_t)__text_start;
-
 	/*
 			       --l0_page_table setup--
 		every entry in l0 covers 512 gigs, setup only the 1st
@@ -77,7 +76,7 @@ static void set_tables() {
 		uint64_t phys_addr = RAM_OFFSET + i * MAP_SIZE;
 		l3_page_table[i] = phys_addr | PTE_TABLE | BLOCK_NORMAL;
 		if (IN_VA_RANGE(__text_start, __text_end)) {
-			l3_page_table[i] |= AP_NA_RO | PXN_EN | UXN_EN;
+			l3_page_table[i] |= AP_NA_RO | PXN_DIS | UXN_EN;
 		} else if (IN_VA_RANGE(__data_start, __data_end)
 				|| IN_VA_RANGE(__bss_start, __bss_end)) {
 			l3_page_table[i] |= AP_NA_RW | PXN_EN | UXN_EN;

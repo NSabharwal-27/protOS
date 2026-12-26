@@ -54,5 +54,5 @@ SECTIONS {
 	. += 0x4000;
 	__stack_top = .;
 
-	// TODO: add heap, and start/end symbols.
+	/* TODO: add heap, and start/end symbols. */
 }
