@@ -1,6 +1,6 @@
 #include <arm64/mmu.h>
 
-#define IN_VA_RANGE(x, y)                  ((phys_addr >= x) & (phys_addr <= y))
+#define IN_VA_RANGE(x, y)                   ((phys_addr >= x) & (phys_addr <= y))
 
 /*-- linker symbols for section perm mappings -- */
 extern char __text_start[];
