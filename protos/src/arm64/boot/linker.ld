@@ -50,9 +50,21 @@ SECTIONS {
 	 * Reserve 16KB for the stack, we already
 	 * aligned it.
 	 */
-	__stack_end = .;
-	. += 0x4000;
-	__stack_top = .;
+	.stack : {
+		__stack_end = .;
+		. += 0x4000;
+		__stack_top = .;
+	}
 
-	/* TODO: add heap, and start/end symbols. */
+	. = ALIGN(16);
+	/*
+	 * Reserve 1MB for the heap.
+	 * Heap grows UP, stack grows DOWN.
+	 */
+	.heap : {
+		__heap_start = .;
+		. += 0x100000;
+		__heap_end = .;
+	}
+
 }

@@ -1,19 +1,8 @@
 #include <arm64/mmu.h>
+#include <arm64/sections.h>
 
 #define IN_VA_RANGE(x, y)                   ((phys_addr >= (uint64_t) &x) && \
 							(phys_addr < (uint64_t) &y))
-
-/*-- linker symbols for section perm mappings -- */
-extern char __text_start[];
-extern char __text_end[];
-extern char __data_start[];
-extern char __data_end[];
-extern char __rodata_start[];
-extern char __rodata_end[];
-extern char __bss_start[];
-extern char __bss_end[];
-extern char __stack_top[];
-extern char __stack_end[];
 
 /*-- 4-level page tables --*/
 static uint64_t l0_page_table[PAGE_ENTRIES] __attribute__((aligned(PAGE_SIZE)));
@@ -42,7 +31,7 @@ void clear_tables(void) {
 /*
  * Set the tables, we make use of 4KiB paging
  */
-static void set_tables() {
+static void set_tables(void) {
 
 	/*
 			       --l0_page_table setup--
